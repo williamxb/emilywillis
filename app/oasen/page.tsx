@@ -23,6 +23,11 @@ import fullGraphic from '../../videos/fullGraphic.mp4'
 import logo from '../../videos/logo.mp4'
 import colourPalette from '../../videos/colourPalette.mp4'
 
+export const metadata: Metadata = {
+  title: 'Oasen',
+  description: "A sensory-safe skincare brand empowering young neurodiverse individuals, fostering confidence and skin health.",
+};
+
 export default function Page() {
   return (
     <>
@@ -75,7 +80,7 @@ export default function Page() {
         <Image
           aria-describedby="pitch"
           src={pitch}
-          alt=""
+          alt="The Solution: the problem, process and proposal behind Oasen, set on purple, coral and yellow blob shapes"
           className="rounded-3xl w-full h-auto"
         />
         <div className="sr-only" id="pitch">
@@ -106,10 +111,10 @@ export default function Page() {
             />
           </div>
           <div className="col-span-6 md:col-span-3">
-            <Image src={process} alt="" />
+            <Image src={process} alt="Oasen logo development, from pencil and ink sketches to hand-drawn lettering, colour tests and the final gradient ring logo" />
           </div>
           <div className="col-span-6 md:col-span-3">
-            <Image src={moodboard} alt="" />
+            <Image src={moodboard} alt="Oasen moodboard of sunset skies, a starry night, lavender fields and brand designs in pinks, purples and oranges" />
           </div>
           <div className="col-span-6 md:col-span-3">
             <Video
@@ -147,30 +152,30 @@ export default function Page() {
         </div>
         <div className="grid grid-cols-6 gap-6 sm:gap-x-12 sm:gap-y-8">
           <div className="col-span-6">
-            <Image src={storefront} alt="" className="w-full h-full rounded-3xl" />
+            <Image src={storefront} alt="Oasen pop-up store with a purple window display covered in colourful blobs, showing a young person with freckles and the words Coming soon 15/05, London’s calmest shopping experience" className="w-full h-full rounded-3xl" />
           </div>
           <div className="col-span-2">
-            <Image alt="" src={productAd} className="rounded-3xl h-full w-full object-cover"></Image>
+            <Image alt="Oasen poster reading Nourish and Soothe, with a person smoothing moisturiser onto their cheek beside a purple moisturiser jar" src={productAd} className="rounded-3xl h-full w-full object-cover"></Image>
           </div>
           <div className="col-span-4">
-            <Image alt="" src={billboard} className="rounded-3xl h-full w-full object-cover object-left"></Image>
+            <Image alt="Oasen bus stop poster advertising the pop-up store, with a young person resting their chin in their hand, framed by colourful blobs" src={billboard} className="rounded-3xl h-full w-full object-cover object-left"></Image>
           </div>
 
           <div className="col-span-3 sm:col-span-2">
-            <Image alt="" src={doypack} className="rounded-3xl w-full h-auto"></Image>
+            <Image alt="White Oasen Calming Cleanser refill pouch with a yellow cap and colourful blobs down one side" src={doypack} className="rounded-3xl w-full h-auto"></Image>
           </div>
           <div className="col-span-3 sm:col-span-2">
-            <Image alt="" src={moisturiserRefill} className="rounded-3xl w-full h-auto"></Image>
+            <Image alt="Three purple Oasen moisturiser refill pots, with picture instructions for refilling on their lids" src={moisturiserRefill} className="rounded-3xl w-full h-auto"></Image>
           </div>
           <div className="col-span-3 sm:col-span-2">
-            <Image alt="" src={moisturiser} className="rounded-3xl w-full h-auto"></Image>
+            <Image alt="White Oasen moisturiser box with a sunset gradient side and a logo-shaped window showing the purple jar inside" src={moisturiser} className="rounded-3xl w-full h-auto"></Image>
           </div>
 
           <div className="col-span-3 sm:col-span-3">
-            <Image alt="" src={sunscreen} className="rounded-3xl w-full h-auto"></Image>
+            <Image alt="Yellow Oasen SPF 50 sunscreen tube beside its box, which is printed with affirmations, directions and ingredients" src={sunscreen} className="rounded-3xl w-full h-auto"></Image>
           </div>
           <div className="col-span-6 sm:col-span-3">
-            <Image alt="" src={sachets} className="rounded-3xl w-full h-auto"></Image>
+            <Image alt="Oasen sample sachets: purple moisturiser, pink calming cleanser and yellow SPF 50 sunscreen" src={sachets} className="rounded-3xl w-full h-auto"></Image>
           </div>
         </div>
       </Container>

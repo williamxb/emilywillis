@@ -51,14 +51,14 @@ export default function Page() {
           <div className="col-span-6 md:col-span-3">
             <Image
               src={mindmap}
-              alt=""
+              alt="Handwritten mind map of Creme Egg advert ideas, including Gooville, a town full of goo, and the word goopendous"
               className="rounded-3xl"
             />
           </div>
           <div className="col-span-6 md:col-span-3">
             <Image
               src={storyboard}
-              alt=""
+              alt="Pencil storyboard for the advert: egg characters celebrate Easter in Gooville, a giant hand grabs one, the others explode into goo, and it ends on the word Goopendous"
               className="rounded-3xl"
             />
           </div>

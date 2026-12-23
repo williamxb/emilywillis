@@ -10,7 +10,7 @@ import 'swiper/css/pagination';
 import 'swiper/css/a11y'
 
 interface ProjectCarouselProps {
-  images: (StaticImageData | string)[];
+  images: { src: StaticImageData | string; alt: string }[];
   themeColor?: string;
 }
 
@@ -31,9 +31,9 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ images, themeC
         {images.map((image, index) => (
           <SwiperSlide key={index}>
             <Image
-              src={image}
+              src={image.src}
               className="rounded-3xl w-full h-auto"
-              alt=""
+              alt={image.alt}
             />
           </SwiperSlide>
         ))}

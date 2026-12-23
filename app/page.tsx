@@ -1,6 +1,7 @@
 import { Metadata } from 'next'
 import HomeLink from './components/homeLink'
 import { Container } from './components/container'
+import { siteOpenGraph } from './openGraph'
 
 import oasen1 from './assets/home/home-oasen-1.png'
 import oasen2 from './assets/home/home-oasen-2.png'
@@ -10,9 +11,21 @@ import tales1 from './assets/home/home-tales-1.png'
 import tales2 from './assets/home/home-tales-2.png'
 import egg1 from './assets/home/home-creme-egg-1.png'
 import egg2 from './assets/home/home-creme-egg-2.png'
+import socialPreview from './assets/home/social-preview.jpg'
 
 export const metadata: Metadata = {
   description: "Emily Willis | Branding - Digital - Illustration - More | Designing for Positive Change",
+  openGraph: {
+    ...siteOpenGraph,
+    images: [
+      {
+        url: socialPreview.src,
+        width: socialPreview.width,
+        height: socialPreview.height,
+        alt: "Oasen skincare bottle, box, tube and jar in pink, yellow and purple, beside soft blob shapes and the Oasen logo",
+      },
+    ],
+  },
 };
 
 export default function Page() {

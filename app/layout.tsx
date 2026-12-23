@@ -5,6 +5,7 @@ import { Footer } from './components/footer'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { baseUrl } from './sitemap'
+import { siteOpenGraph } from './openGraph'
 import ScrollToTop from './components/scrollToTop'
 
 export const metadata: Metadata = {
@@ -13,13 +14,7 @@ export const metadata: Metadata = {
     default: 'Emily Willis | Designing for Positive Change',
     template: '%s | Emily Willis',
   },
-  openGraph: {
-    title: 'Emily Willis | Designing for Positive Change',
-    url: baseUrl,
-    siteName: 'Emily Willis',
-    locale: 'en_GB',
-    type: 'website',
-  },
+  openGraph: siteOpenGraph,
   robots: {
     index: true,
     follow: true,

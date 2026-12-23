@@ -44,18 +44,28 @@ export const metadata: Metadata = {
 
 export default function Page() {
   const illustrationImages = [
-    illustrationDawn,
-    illustrationDawnCastle,
-    illustrationCastle,
-    illustrationTent,
+    { src: illustrationDawn, alt: "Embroidery-style illustration of the ghost army, on foot and horseback, in cream stitches on bright blue" },
+    { src: illustrationDawnCastle, alt: "Embroidery-style illustration of a castle beside a rising sun and waves, in cream stitches on bright blue" },
+    { src: illustrationCastle, alt: "Embroidery-style illustration of a castle under a crescent moon, in cream stitches on dark purple" },
+    { src: illustrationTent, alt: "Embroidery-style illustration of ghostly figures standing around a tent, in cream stitches on dark purple" },
   ];
+
+  // Shared by the mobile and desktop layouts
+  const websiteAlt = {
+    home: "Zophos website home page, titled The Drosoulites Experience, with a Book Now button above a stitched orange and blue ghost army",
+    experiences: "Zophos website page for choosing between the Dawn Experience and the Dusk Experience",
+    dawn: "Zophos website Dawn Experience page, with a stitched trail linking a minibus, castle at sunrise and ghost army",
+    dusk: "Zophos website Dusk Experience page, with a stitched trail linking a minibus, castle by moonlight, beach camp and ghost army",
+    discover: "Zophos website Discover page, covering the history of the Drosoulites, Sfakia in Crete, the two experiences and reviews",
+    booking: "Zophos website booking form, beside a stitched castle, sun and ghostly figure",
+  };
 
   return (
     <>
       <Container className="mb-8 md:mb-12 !w-full !max-w-full">
         <Image
           src={mainImage}
-          alt=""
+          alt="Zophos: The Drosoulites logo in cream on dark purple, above a stitched army of ghostly soldiers"
           className="w-full h-auto 3xl:rounded-3xl"
           loading="eager"
         />
@@ -82,7 +92,7 @@ export default function Page() {
       <Container className="my-8">
         <Image
           src={insight}
-          alt=""
+          alt="Insight: the Drosoulites, or dew shadows, are a ghost army said to march on Frangokastello Castle in Sfakia, Crete, at dawn around May each year. Zophos invites young travellers on an overnight expedition to see them."
           className="rounded-3xl w-full h-auto"
         />
       </Container>
@@ -94,14 +104,14 @@ export default function Page() {
             <div>
               <Image
                 src={dawnExperience}
-                alt=""
+                alt="Dawn Experience: a minibus pick-up at 4:30am, ghost viewing by the castle at around 6am, then a historical tour and Cretan breakfast on the beach, illustrated in stitches"
                 className="rounded-3xl w-full h-auto"
               />
             </div>
             <div>
               <Image
                 src={duskExperience}
-                alt=""
+                alt="Dusk Experience: a minibus pick-up at 7pm, a candle-lit castle tour, ghost stories around the fire pit and a night camping on the beach before the dawn viewing, illustrated in stitches"
                 className="rounded-3xl w-full h-auto"
               />
             </div>
@@ -115,17 +125,17 @@ export default function Page() {
           <div className="grid sm:grid-cols-2 gap-12">
             <Image
               src={brand}
-              alt=""
+              alt="Zophos logo: a castle tower, a rising sun and two waves above the name Zophos, The Drosoulites"
               className="bg-white rounded-3xl w-full h-auto"
             />
             <Image
               src={moodboard}
-              alt=""
+              alt="Zophos moodboard of Cretan fresco art, white embroidery stitches, an orange sunset over the sea, octopus patterns and serif lettering"
               className="bg-white rounded-3xl w-full h-auto"
             />
             <Image
               src={process}
-              alt=""
+              alt="Zophos logo development, from pen sketches and typeface tests to the final castle, sun and sea logo"
               className="bg-white rounded-3xl w-full h-auto"
             />
             <div className="prose">
@@ -148,7 +158,7 @@ export default function Page() {
             </div>
             <Image
               src={palette}
-              alt=""
+              alt="Zophos colour palette: Russian Violet, Celestial Blue, Parchment and Burnt Orange"
               className="bg-white rounded-3xl w-full h-auto"
             />
           </div>
@@ -162,7 +172,7 @@ export default function Page() {
       <Container className="my-8">
         <Image
           src={poster}
-          alt=""
+          alt="Zophos street poster reading Legends unveiled with the rising sun, with stitched orange ghost soldiers on dark purple"
           className="rounded-3xl w-full h-auto"
         />
       </Container>
@@ -174,31 +184,31 @@ export default function Page() {
 
         <div className="grid grid-cols-6 gap-6 sm:gap-x-12 sm:gap-y-8 mb-6 sm:mb-8">
           <div className="col-span-6">
-            <Image src={websiteMockup} alt="" className="w-full h-full rounded-3xl" />
+            <Image src={websiteMockup} alt="Zophos website home page on a laptop, surrounded by the other page designs in blue, purple and orange" className="w-full h-full rounded-3xl" />
           </div>
         </div>
 
         {/* Mobile Layout */}
         <div className="md:hidden flex flex-col gap-6">
-          <Image src={home} alt="" className="w-full rounded-3xl" />
-          <Image src={experiences} alt="" className="w-full rounded-3xl" />
-          <Image src={websiteDawnExperience} alt="" className="w-full rounded-3xl" />
-          <Image src={websiteDuskExperience} alt="" className="w-full rounded-3xl" />
-          <Image src={websiteDiscover} alt="" className="w-full rounded-3xl" />
-          <Image src={websiteBooking} alt="" className="w-full rounded-3xl" />
+          <Image src={home} alt={websiteAlt.home} className="w-full rounded-3xl" />
+          <Image src={experiences} alt={websiteAlt.experiences} className="w-full rounded-3xl" />
+          <Image src={websiteDawnExperience} alt={websiteAlt.dawn} className="w-full rounded-3xl" />
+          <Image src={websiteDuskExperience} alt={websiteAlt.dusk} className="w-full rounded-3xl" />
+          <Image src={websiteDiscover} alt={websiteAlt.discover} className="w-full rounded-3xl" />
+          <Image src={websiteBooking} alt={websiteAlt.booking} className="w-full rounded-3xl" />
         </div>
 
         {/* Desktop Layout (Masonry) */}
         <div className="hidden md:flex flex-row gap-12">
           <div className="w-1/2 flex flex-col gap-8">
-            <Image src={home} alt="" className="w-full rounded-3xl" />
-            <Image src={websiteDawnExperience} alt="" className="w-full rounded-3xl" />
-            <Image src={websiteDiscover} alt="" className="w-full rounded-3xl" />
+            <Image src={home} alt={websiteAlt.home} className="w-full rounded-3xl" />
+            <Image src={websiteDawnExperience} alt={websiteAlt.dawn} className="w-full rounded-3xl" />
+            <Image src={websiteDiscover} alt={websiteAlt.discover} className="w-full rounded-3xl" />
           </div>
           <div className="w-1/2 flex flex-col gap-8">
-            <Image src={experiences} alt="" className="w-full rounded-3xl" />
-            <Image src={websiteDuskExperience} alt="" className="w-full rounded-3xl" />
-            <Image src={websiteBooking} alt="" className="w-full rounded-3xl" />
+            <Image src={experiences} alt={websiteAlt.experiences} className="w-full rounded-3xl" />
+            <Image src={websiteDuskExperience} alt={websiteAlt.dusk} className="w-full rounded-3xl" />
+            <Image src={websiteBooking} alt={websiteAlt.booking} className="w-full rounded-3xl" />
           </div>
         </div>
       </Container>

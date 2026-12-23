@@ -24,12 +24,12 @@ export const metadata: Metadata = {
 
 export default function Page() {
   const bookImages = [
-    bookPage13,
-    bookPage19,
-    bookPage20,
-    bookPage27,
-    bookPage29,
-    bookPage37,
+    { src: bookPage13, alt: "Book spread of a freckled boy crawling away in terror as a roaring lion bites his foot. Text: With open Jaws, a Lion sprang, And hungrily began to eat The Boy: beginning at his feet." },
+    { src: bookPage19, alt: "Book spread filled by a red and orange explosion. Text: Exploded with a loud report!" },
+    { src: bookPage20, alt: "Book spread of a townhouse with its side torn away and collapsing into rubble, beside verse describing how the house fell into Savile Row." },
+    { src: bookPage27, alt: "Book spread of a cracked stone bust crushing a girl with button eyes, surrounded by splashes of red. Text: And Down it came! It knocked her flat! It laid her out! She looked like that." },
+    { src: bookPage29, alt: "Book spread of dark, ghostly heads with blank white eyes, scattered around verse about children who swore never to slam the door again." },
+    { src: bookPage37, alt: "Book spread of a hand holding a lit match, its flames spreading to a burning mansion. Text: That Night a Fire did break out - You should have heard Matilda Shout!" },
   ];
 
   return (
@@ -86,7 +86,7 @@ export default function Page() {
         <Image
           src={cover}
           className="rounded-3xl w-full h-auto"
-          alt=""
+          alt="Full book cover. The front has a girl with button eyes, a stitched mouth and a red bow under the handwritten title; the back has the blurb on burnt-edged paper."
         />
       </Container>
 
@@ -99,14 +99,14 @@ export default function Page() {
           <div className="col-span-6 md:col-span-3">
             <Image
               src={moodboard}
-              alt=""
+              alt="Moodboard of inky, twisted portraits, scrawled diary pages and work by illustrators such as Stephen Gammell"
               className="bg-white rounded-3xl"
             />
           </div>
           <div className="col-span-6 md:col-span-3">
             <Image
               src={layout}
-              alt=""
+              alt="Hand-drawn thumbnail sketches planning the page layouts for the Godolphin, Jim, George, Rebecca and Matilda stories"
               className="rounded-3xl"
             />
           </div>
