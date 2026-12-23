@@ -15,6 +15,12 @@ const image = (name: string) =>
   `"${name}": select(defined(${name}.asset) => ${name}${IMAGE_FIELDS})`
 const images = `images[defined(asset)]${IMAGE_FIELDS}`
 
+// The picture for shared links: the image at the top of the project page or, if that's a video, its homepage card.
+const SHARE_IMAGE = `"shareImage": coalesce(
+  select(heroMedia.mediaType == "image" && defined(heroMedia.image.asset) => heroMedia.image),
+  select(defined(cardImagePrimary.asset) => cardImagePrimary)
+)${IMAGE_FIELDS}`
+
 // A video uploaded in the editor wins over a pasted link.
 const VIDEO_URL = `"videoUrl": coalesce(videoFile.asset->url, videoUrl)`
 
@@ -48,6 +54,7 @@ export function getProjectCards() {
   return fetchContent<ProjectCard[]>(`
     *[_type == "project" && defined(slug.current) && showOnHomepage != false] | order(order asc, title asc){
       title, "slug": slug.current, cardSubtitle, tags, priority,
+      ${SHARE_IMAGE},
       ${image('cardImagePrimary')},
       ${image('cardImageHover')}
     }
@@ -64,6 +71,7 @@ export function getProject(slug: string) {
   return fetchContent<Project | null>(
     `*[_type == "project" && slug.current == $slug][0]{
       title, overview, brief, tags, tools, credits, seoDescription,
+      ${SHARE_IMAGE},
       award{ url, ${image('image')} },
       heroMedia{ ..., ${VIDEO_URL}, ${image('image')} },
       contentBlocks[]{
