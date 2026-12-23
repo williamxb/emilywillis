@@ -33,10 +33,10 @@ export default function HomeLink({ project }: { project: ProjectCard }) {
         )}
 
         <div className="ms-4">
-          <h1 className="text-2xl md:text-4xl tracking-wider font-black uppercase mb-2 ">
+          <h2 className="text-2xl md:text-4xl tracking-wider font-black uppercase mb-2 ">
             {title}
-          </h1>
-          <h2 className="font-light mb-2 tracking-wider text-pretty">{cardSubtitle}</h2>
+          </h2>
+          <p className="font-light mb-2 tracking-wider text-pretty">{cardSubtitle}</p>
           <p className="text-sm sm:text-md italic font-light tracking-wider">{tags?.join(' - ')}</p>
         </div>
       </Link>

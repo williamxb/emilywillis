@@ -1,4 +1,4 @@
-import { defineArrayMember, defineField } from 'sanity'
+import { defineArrayMember, defineField, type ImageRule } from 'sanity'
 
 const altField = defineField({
   name: 'alt',
@@ -9,14 +9,33 @@ const altField = defineField({
     rule.required().warning('Add a description so everyone can follow the work.'),
 })
 
+const warnWithoutFile = (rule: ImageRule) =>
+  rule
+    .custom((image) =>
+      image && 'alt' in image && !image.asset
+        ? 'This has a description but no image, so it will not appear on the site.'
+        : true,
+    )
+    .warning()
+
 type MediaParent = { mediaType?: string; itemType?: string } | undefined
 
 const kindOf = (parent: MediaParent) => parent?.mediaType ?? parent?.itemType
 
 export const imageField = (name: string, options: { title?: string; description?: string } = {}) =>
-  defineField({ name, type: 'image', ...options, fields: [altField] })
+  defineField({
+    name,
+    type: 'image',
+    ...options,
+    fields: [altField],
+    validation: warnWithoutFile,
+  })
 
-export const imageMember = defineArrayMember({ type: 'image', fields: [altField] })
+export const imageMember = defineArrayMember({
+  type: 'image',
+  fields: [altField],
+  validation: warnWithoutFile,
+})
 
 export const lightboxField = defineField({
   name: 'enableLightbox',
@@ -31,6 +50,7 @@ export const mediaFields = [
     name: 'image',
     type: 'image',
     fields: [altField],
+    validation: warnWithoutFile,
     hidden: ({ parent }) => kindOf(parent) !== 'image',
   }),
   defineField({
