@@ -30,7 +30,7 @@ export default function Page() {
 
           <div className="md:w-2/5 content-center">
             <div className="relative md:mb-8">
-              <Image src={emily} alt="" className="relative overflow-hidden object-cover object-top" priority={true}></Image>
+              <Image src={emily} alt="" className="relative overflow-hidden object-cover object-top" preload={true}></Image>
               <div className="absolute bottom-12 md:bottom-0 right-12 md:right-0 translate-x-1/3 translate-y-1/3">
                 <Link className="bg-brand-blue p-18 rounded-full inline-block relative font-semibold" href="#" target='_blank'>
                   <span className="text-brand-off-white text-xl text-center font-semibold w-fit absolute -translate-x-1/2 -translate-y-[40%] leading-4.5">Download<br></br>CV</span>
