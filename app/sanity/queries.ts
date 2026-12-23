@@ -41,8 +41,9 @@ export async function getAboutPage() {
 }
 
 export function getProjectCards() {
+  // Projects from before the switch existed have no value for it, and stay on the homepage.
   return fetchContent<ProjectCard[]>(`
-    *[_type == "project" && defined(slug.current)] | order(order asc, title asc){
+    *[_type == "project" && defined(slug.current) && showOnHomepage != false] | order(order asc, title asc){
       title, "slug": slug.current, cardSubtitle, tags, priority,
       ${image('cardImagePrimary')},
       ${image('cardImageHover')}

@@ -2,7 +2,10 @@ import { createClient, type QueryParams } from 'next-sanity'
 import { resolvePerspectiveFromCookies } from 'next-sanity/live'
 import { cookies, draftMode } from 'next/headers'
 
-/** Published edits appear on the site within about this many seconds. */
+/** Marks everything cached from Sanity, so publishing can clear it all at once. */
+export const CONTENT_TAG = 'sanity'
+
+/** The fallback refresh, in case Sanity's message about a published edit never arrives. */
 const REVALIDATE_SECONDS = 60
 
 /** Text settings the code compares or puts in CSS, so they can't carry hidden click-to-edit markers. */
@@ -14,7 +17,8 @@ const client = createClient({
   dataset: 'production',
   apiVersion: '2026-02-01',
   perspective: 'published',
-  useCdn: true,
+  // Next.js caches the answers, and Sanity's own cache could hand back the text from before an edit.
+  useCdn: false,
 })
 
 /**
@@ -24,7 +28,6 @@ const client = createClient({
 export const previewClient = process.env.SANITY_API_READ_TOKEN
   ? client.withConfig({
       token: process.env.SANITY_API_READ_TOKEN,
-      useCdn: false,
       stega: {
         enabled: true,
         studioUrl: 'https://emilywillis.sanity.studio',
@@ -36,7 +39,9 @@ export const previewClient = process.env.SANITY_API_READ_TOKEN
 
 /** Always the published content, for code that runs outside a page request. */
 export function fetchPublished<T>(query: string, params: QueryParams = {}) {
-  return client.fetch<T>(query, params, { next: { revalidate: REVALIDATE_SECONDS } })
+  return client.fetch<T>(query, params, {
+    next: { revalidate: REVALIDATE_SECONDS, tags: [CONTENT_TAG] },
+  })
 }
 
 /** The published content, or the unpublished edits when the page is open in the editor's preview. */
