@@ -103,7 +103,6 @@ export interface SiteSettings {
   heroSubheadline: string | null
   links: SiteLink[] | null
   cvUrl: string | null
-  cvFallbackUrl: string | null
 }
 
 export interface AboutPage {

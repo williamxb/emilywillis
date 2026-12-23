@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { resolveHref } from '../sanity/cv'
+import { getCvUrl, resolveHref } from '../sanity/cv'
 import { getSiteSettings } from '../sanity/queries'
 
 import logo from '../assets/logo.svg'
 
 export async function Footer() {
   const settings = await getSiteSettings()
-  const cvUrl = settings.cvUrl ?? settings.cvFallbackUrl ?? '#'
+  const cvUrl = getCvUrl(settings)
   const links = settings.links?.filter((link) => link.showInFooter) ?? []
 
   return (

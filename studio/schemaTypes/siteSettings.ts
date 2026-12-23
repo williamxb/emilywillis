@@ -14,12 +14,6 @@ export const siteSettings = defineType({
       options: { accept: 'application/pdf' },
     }),
     defineField({
-      name: 'cvFallbackUrl',
-      title: 'Old CV address',
-      description: 'Used by the footer only, until a CV is uploaded above.',
-      type: 'url',
-    }),
-    defineField({
       name: 'heroHeadline',
       title: 'Homepage headline',
       type: 'text',
