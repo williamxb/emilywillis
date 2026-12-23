@@ -6,7 +6,8 @@ import { ContentBlocks } from '../components/blocks/contentBlocks'
 import { Container } from '../components/container'
 import { SanityImage } from '../components/sanityImage'
 import { SanityVideo } from '../components/sanityVideo'
-import { getProject, getProjectSlugs } from '../sanity/queries'
+import { openGraph } from '../openGraph'
+import { getProject, getProjectSlugs, getSiteSettings } from '../sanity/queries'
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>
@@ -18,11 +19,15 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
-  const project = stegaClean(await getProject((await params).slug))
+  const { slug } = await params
+  const [project, { siteTitle }] = stegaClean(
+    await Promise.all([getProject(slug), getSiteSettings()]),
+  )
   if (!project) notFound()
   return {
     title: project.title,
     description: project.seoDescription ?? project.overview,
+    openGraph: openGraph(siteTitle, project.shareImage),
   }
 }
 

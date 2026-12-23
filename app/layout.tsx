@@ -10,10 +10,13 @@ import { baseUrl } from './sitemap'
 import { PreviewTools } from './components/previewTools'
 import ScrollToTop from './components/scrollToTop'
 import { poppins } from './fonts/poppins'
-import { getSiteSettings } from './sanity/queries'
+import { openGraph } from './openGraph'
+import { getProjectCards, getSiteSettings } from './sanity/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { siteTitle, tagline } = stegaClean(await getSiteSettings())
+  const [{ siteTitle, tagline }, projects] = stegaClean(
+    await Promise.all([getSiteSettings(), getProjectCards()]),
+  )
   const title = tagline ? `${siteTitle} | ${tagline}` : siteTitle
 
   return {
@@ -22,13 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
       default: title,
       template: `%s | ${siteTitle}`,
     },
-    openGraph: {
-      title,
-      url: baseUrl,
-      siteName: siteTitle,
-      locale: 'en_GB',
-      type: 'website',
-    },
+    openGraph: openGraph(siteTitle, projects[0]?.shareImage),
     robots: {
       index: true,
       follow: true,

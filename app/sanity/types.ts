@@ -68,6 +68,7 @@ export interface ProjectCard {
   priority: boolean | null
   cardImagePrimary: SanityImageData | null
   cardImageHover: SanityImageData | null
+  shareImage: SanityImageData | null
 }
 
 export interface Project {
@@ -81,6 +82,7 @@ export interface Project {
   heroMedia: HeroMedia | null
   contentBlocks: ContentBlock[] | null
   seoDescription: string | null
+  shareImage: SanityImageData | null
 }
 
 export interface SiteLink {
