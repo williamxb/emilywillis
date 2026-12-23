@@ -23,9 +23,9 @@ export default async function Page() {
             {about.greetingGraphic && (
               <SanityImage image={about.greetingGraphic} className="w-40 mb-4 ms-4 md:ms-6" />
             )}
-            <h2 className="uppercase text-3xl sm:text-5xl font-extrabold mb-12 ms-4 md:ms-6">
+            <h1 className="uppercase text-3xl sm:text-5xl font-extrabold mb-12 ms-4 md:ms-6">
               {about.headline}
-            </h2>
+            </h1>
             <div className="prose">
               <RichText value={about.bio} />
             </div>
@@ -47,7 +47,7 @@ export default async function Page() {
                   href={getCvUrl(settings)}
                   target="_blank"
                 >
-                  <span className="text-brand-off-white text-xl text-center font-semibold w-fit absolute -translate-x-1/2 -translate-y-[40%] leading-4.5">
+                  <span className="text-brand-off-white text-xl text-center font-bold w-fit absolute -translate-x-1/2 -translate-y-[40%] leading-4.5">
                     Download
                     <br />
                     CV

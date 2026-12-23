@@ -2,14 +2,14 @@ import './global.css'
 import { Metadata } from 'next'
 import { draftMode } from 'next/headers'
 import { stegaClean } from 'next-sanity'
-import { VisualEditing } from 'next-sanity/visual-editing'
 import { Navbar } from './components/nav'
 import { Footer } from './components/footer'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { baseUrl } from './sitemap'
-import { Preview } from './components/preview'
+import { PreviewTools } from './components/previewTools'
 import ScrollToTop from './components/scrollToTop'
+import { poppins } from './fonts/poppins'
 import { getSiteSettings } from './sanity/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -47,7 +47,7 @@ export default async function RootLayout({ children, }: { children: React.ReactN
   const { isEnabled: isPreview } = await draftMode()
 
   return (
-    <html lang="en" className={'text-brand-raisin bg-brand-off-white'}>
+    <html lang="en" className={`${poppins.variable} text-brand-raisin bg-brand-off-white`}>
       <ScrollToTop />
       <body className="subpixel-antialiased">
         <Navbar />
@@ -57,12 +57,7 @@ export default async function RootLayout({ children, }: { children: React.ReactN
         <Footer />
         <Analytics />
         <SpeedInsights />
-        {isPreview && (
-          <>
-            <Preview />
-            <VisualEditing />
-          </>
-        )}
+        {isPreview && <PreviewTools />}
       </body>
     </html>
   )
