@@ -1,26 +1,33 @@
-"use client";
-import React from 'react';
-import Image, { StaticImageData } from 'next/image';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination, A11y } from 'swiper/modules';
+'use client'
 
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
+import type { CSSProperties } from 'react'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import { Navigation, Pagination, A11y } from 'swiper/modules'
+
+import 'swiper/css'
+import 'swiper/css/navigation'
+import 'swiper/css/pagination'
 import 'swiper/css/a11y'
 
+import { SanityImage } from './sanityImage'
+import type { SanityImageData } from '../sanity/types'
+
 interface ProjectCarouselProps {
-  images: { src: StaticImageData | string; alt: string }[];
-  themeColor?: string;
+  images: SanityImageData[]
+  themeColor?: string | null
 }
 
-export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ images, themeColor }) => {
+export function ProjectCarousel({ images, themeColor }: ProjectCarouselProps) {
+  const themeStyle = themeColor
+    ? ({
+        '--swiper-theme-color': themeColor,
+        '--swiper-navigation-color': themeColor,
+        '--swiper-pagination-color': themeColor,
+      } as CSSProperties)
+    : undefined
+
   return (
-    <div className="rounded-3xl overflow-hidden" style={themeColor ? {
-      '--swiper-theme-color': themeColor,
-      '--swiper-navigation-color': themeColor,
-      '--swiper-pagination-color': themeColor,
-    } as React.CSSProperties : {}}>
+    <div className="rounded-3xl overflow-hidden" style={themeStyle}>
       <Swiper
         modules={[Navigation, Pagination, A11y]}
         spaceBetween={50}
@@ -29,15 +36,11 @@ export const ProjectCarousel: React.FC<ProjectCarouselProps> = ({ images, themeC
         pagination={{ clickable: true }}
       >
         {images.map((image, index) => (
-          <SwiperSlide key={index}>
-            <Image
-              src={image.src}
-              className="rounded-3xl w-full h-auto"
-              alt={image.alt}
-            />
+          <SwiperSlide key={`${image.url}-${index}`}>
+            <SanityImage image={image} sizes="92vw" className="rounded-3xl w-full h-auto" />
           </SwiperSlide>
         ))}
       </Swiper>
     </div>
-  );
+  )
 }
