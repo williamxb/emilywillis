@@ -51,14 +51,14 @@ export default function Page() {
           <h1 className="uppercase">Cautionary Tales for Children</h1>
           <div className="md:flex flex-row gap-24">
             <div className="md:w-1/2 my-3 md:my-0">
-              <p className="!mt-0">A true crime inspired version of Hilaire Belloc's Cautionary Tales for Children, laid out and illustrated as if it were the diary of a murderer.</p>
+              <p className="!mt-0">A true crime inspired version of Hilaire Belloc&apos;s Cautionary Tales for Children, laid out and illustrated as if it were the diary of a murderer.</p>
               <p className="italic">Publication Design - Cover Design - Art Direction</p>
               <p><b>TOOLS:</b> InDesign, Photoshop</p>
             </div>
 
             <div className="md:w-1/2 mt-8 md:mt-0">
               <h2 className="uppercase !mt-0">Brief:</h2>
-              <p>Produce a version of Hilaire Belloc's Cautionary Tales for Children suitable for an adult audience.</p>
+              <p>Produce a version of Hilaire Belloc&apos;s Cautionary Tales for Children suitable for an adult audience.</p>
               <h2 className="uppercase">Team:</h2>
               <p>
                 Cover Design: Emily Willis<br />
