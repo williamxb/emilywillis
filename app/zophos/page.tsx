@@ -140,7 +140,7 @@ export default function Page() {
             />
             <div className="prose">
               <h3 className="uppercase">Logo and Type:</h3>
-              <p>Zophos means 'darkness' in Greek. The logo design shows the castle, sunrise, and sea. These elements encompass the environment of the experience.</p>
+              <p>Zophos means &apos;darkness&apos; in Greek. The logo design shows the castle, sunrise, and sea. These elements encompass the environment of the experience.</p>
               <p>I chose a serif type for the logo and main headers to create a sense of luxury, pairing it with a sans serif to maintain modernity.</p>
             </div>
           </div>

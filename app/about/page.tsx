@@ -21,7 +21,7 @@ export default function Page() {
               alt="Hey!"
               className='w-40 mb-4 ms-4 md:ms-6'
             ></Image>
-            <h2 className="uppercase text-3xl sm:text-5xl font-extrabold mb-12 ms-4 md:ms-6">I'm Emily, bringing over a decade of design passion to every project.</h2>
+            <h2 className="uppercase text-3xl sm:text-5xl font-extrabold mb-12 ms-4 md:ms-6">I&apos;m Emily, bringing over a decade of design passion to every project.</h2>
             <div className="prose">
               <p>Recently graduated from Loughborough University with a BA in Graphic Communication and Illustration. I excel at distilling complex ideas into compelling visual stories, with a passion for designing to create positive impact.</p>
               <p>I love challenging myself at the gym, anime, reading fantasy and cooking.</p>
@@ -30,7 +30,7 @@ export default function Page() {
 
           <div className="md:w-2/5 content-center">
             <div className="relative md:mb-8">
-              <Image src={emily} alt="Emily smiling, with long wavy brown hair and a black high-neck top" className="relative overflow-hidden object-cover object-top" priority={true}></Image>
+              <Image src={emily} alt="Emily smiling, with long wavy brown hair and a black high-neck top" className="relative overflow-hidden object-cover object-top" preload={true}></Image>
               <div className="absolute bottom-12 md:bottom-0 right-12 md:right-0 translate-x-1/3 translate-y-1/3">
                 <Link className="bg-brand-blue p-18 rounded-full inline-block relative font-semibold" href="#" target='_blank'>
                   <span className="text-brand-off-white text-xl text-center font-semibold w-fit absolute -translate-x-1/2 -translate-y-[40%] leading-4.5">Download<br></br>CV</span>
@@ -52,7 +52,7 @@ export default function Page() {
             <div className="prose">
               <p>
                 <b>Highly Commended</b> - RSA Student Design Awards<br></br>
-                <i>'In Your Skin'</i> Brief 2023-24
+                <i>&apos;In Your Skin&apos;</i> Brief 2023-24
               </p>
             </div>
           </div>

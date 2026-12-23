@@ -56,7 +56,7 @@ export default function Page() {
                   src={rsaAward}
                   alt="RSA Student Design Awards 2024 - Shortlisted, achieved Highly Commended"
                   className="rounded group-hover:opacity-70 bg-brand-off-white"
-                  priority
+                  preload
                 />
               </Link>
             </div>
@@ -135,7 +135,7 @@ export default function Page() {
           <div className="col-span-6 md:col-span-3 prose">
             <h3 className="uppercase">Logo and Type</h3>
             <p>Oasen (Oasis) - a sanctuary. I brought the name into the logo through the soft oasis shape.</p>
-            <p>I hand-lettered 'Oasen' and chose a simple secondary typeface to compliment the lettering.</p>
+            <p>I hand-lettered &apos;Oasen&apos; and chose a simple secondary typeface to compliment the lettering.</p>
           </div>
           <div className="col-span-6 md:col-span-3 prose">
             <h3 className="uppercase">Colour</h3>

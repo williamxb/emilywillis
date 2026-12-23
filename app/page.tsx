@@ -42,7 +42,7 @@ export default function Page() {
             href="/oasen"
             image1={oasen1}
             image2={oasen2}
-            priority={true}
+            preload={true}
             title="Oasen"
             subtitle="A skincare brand designed to cater to those with sensory&nbsp;differences."
             tags="Branding - Motion&nbsp;Graphics - Advertising"
@@ -52,7 +52,7 @@ export default function Page() {
             href="/zophos"
             image1={zophos1}
             image2={zophos2}
-            priority={true}
+            preload={true}
             title="Zophos"
             subtitle="Visual identity for a rare natural ghost experience; The Drosoulites of&nbsp;Crete."
             tags="Branding - Website&nbsp;Design - Illustration"

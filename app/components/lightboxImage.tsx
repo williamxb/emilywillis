@@ -10,18 +10,18 @@ import "yet-another-react-lightbox/styles.css";
 interface ImageWithLightboxProps {
   src: StaticImageData;
   alt: string;
-  priority?: boolean;
+  preload?: boolean;
   className?: string;
 }
 
-export default function ImageWithLightbox({ src, alt, priority = false, className = "w-full cursor-pointer" }: ImageWithLightboxProps) {
+export default function ImageWithLightbox({ src, alt, preload = false, className = "w-full cursor-pointer" }: ImageWithLightboxProps) {
   const [open, setOpen] = React.useState(false);
 
   return (
     <>
       <Image
         className={className}
-        priority={priority}
+        preload={preload}
         placeholder="blur"
         sizes="(max-width: 1023px) 100vw, (max-width: 1800px) 80vw, 80vw"
         quality={100}
