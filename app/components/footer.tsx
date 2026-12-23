@@ -19,7 +19,7 @@ export async function Footer() {
         </Link>
 
         <div className='w-full'>
-          <nav className="flex flex-wrap w-full border-t-2 md:border-t-0 md:border-b-1 py-4 justify-center md:justify-start gap-x-10 gap-y-4" id="nav">
+          <nav className="flex flex-wrap w-full border-t-2 md:border-t-0 md:border-b-1 py-4 justify-center md:justify-start gap-x-10 gap-y-4" aria-label="Footer">
             {links.map((link) => (
               <Link
                 key={link._key}

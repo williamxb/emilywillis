@@ -11,12 +11,12 @@ export async function Navbar() {
   const links = settings.links?.filter((link) => link.showInNav) ?? []
 
   return (
-    <div className="p-2 md:p-6 mx-auto flex flex-row gap-8 justify-normal">
+    <header className="p-2 md:p-6 mx-auto flex flex-row gap-8 justify-normal">
       <Link href={'/'}>
         {/* @TODO: brand blue on hover (req: custom css, change to <svg>?) */}
         <Image alt="Emily Willis" src={logo} className='w-20'></Image>
       </Link>
-      <nav className="flex flex-row gap-8" id="nav">
+      <nav className="flex flex-row gap-8" aria-label="Main">
         {links.map((link) => (
           <Link
             key={link._key}
@@ -28,6 +28,6 @@ export async function Navbar() {
           </Link>
         ))}
       </nav>
-    </div>
+    </header>
   )
 }
