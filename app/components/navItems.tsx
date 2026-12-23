@@ -1,3 +1,5 @@
+import { CV_URL } from './links';
+
 export const navItems = {
     '/about': {
         name: 'About',
@@ -7,7 +9,7 @@ export const navItems = {
         name: 'LinkedIn',
         newTab: true
     },
-    '#': {
+    [CV_URL]: {
         name: 'CV',
         newTab: true
     }

@@ -1,3 +1,5 @@
+import { CV_URL } from './links';
+
 export const footerItems = {
     '/about': {
         name: 'About',
@@ -7,7 +9,7 @@ export const footerItems = {
         name: 'LinkedIn',
         newTab: true
     },
-    'https://fnrngkfiwd3vkhpk.public.blob.vercel-storage.com/Emily%20Willis%20CV-vxueVtWmm3WREQFRc5S2sMaFwJ6sKN.pdf': {
+    [CV_URL]: {
         name: 'CV',
         newTab: true
     },
