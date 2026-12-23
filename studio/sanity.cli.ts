@@ -3,5 +3,5 @@ import { dataset, projectId } from './project'
 
 export default defineCliConfig({
   api: { projectId, dataset },
-  deployment: { autoUpdates: true },
+  deployment: { appId: 'vp7whimn6jbowuz2n460tuqz', autoUpdates: true },
 })

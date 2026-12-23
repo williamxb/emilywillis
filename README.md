@@ -42,7 +42,7 @@ pnpm install
 pnpm dev
 ```
 
-It runs at `http://localhost:3333`. After changing the content types in `studio/schemaTypes`, publish the editor with `pnpm run deploy --url emilywillis`. If you use a different hostname, update `studioUrl` in `app/sanity/client.ts`.
+It runs at `http://localhost:3333`. After changing the content types in `studio/schemaTypes`, publish the editor to [emilywillis.sanity.studio](https://emilywillis.sanity.studio) with `pnpm run deploy`.
 
 The Preview tab shows unpublished edits on the real pages. It needs `SANITY_API_READ_TOKEN` in the site's environment, holding a Sanity token with the Viewer role. To preview your local site instead of the live one, start the editor with `SANITY_STUDIO_PREVIEW_URL=http://localhost:3000 pnpm dev`.
 
