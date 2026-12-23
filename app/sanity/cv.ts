@@ -1,9 +1,6 @@
 import type { SiteLink, SiteSettings } from './types'
 
-/**
- * Emily's current CV, once one is uploaded in Sanity. Until then the menu link and the About page
- * button go nowhere, and only the footer opens the old PDF.
- */
+/** Emily's CV, as uploaded in Sanity. With no file there, CV links go nowhere. */
 export function getCvUrl(settings: SiteSettings) {
   return settings.cvUrl ?? '#'
 }

@@ -27,7 +27,7 @@ const VIDEO_URL = `"videoUrl": coalesce(videoFile.asset->url, videoUrl)`
 export async function getSiteSettings() {
   const settings = await fetchContent<SiteSettings | null>(`
     *[_type == "siteSettings" && _id == "siteSettings"][0]{
-      siteTitle, tagline, metaDescription, heroHeadline, heroSubheadline, cvFallbackUrl,
+      siteTitle, tagline, metaDescription, heroHeadline, heroSubheadline,
       "cvUrl": cvFile.asset->url,
       links[]{ _key, label, href, isCvLink, newTab, showInNav, showInFooter }
     }
