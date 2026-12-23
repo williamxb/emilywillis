@@ -23,7 +23,7 @@ export default function Page() {
             ></Image>
             <h2 className="uppercase text-3xl sm:text-5xl font-extrabold mb-12 ms-4 md:ms-6">I'm Emily, bringing over a decade of design passion to every project.</h2>
             <div className="prose">
-              <p>Recently graduated from Loughborough University with a BA in Graphic Communication and Illustration. I excel at distilling complex ideas into compelling visual stories, with a passion for designing to create positive impact.</p>
+              <p>I graduated from Loughborough University in 2024 with a BA in Graphic Communication and Illustration. I excel at distilling complex ideas into compelling visual stories, with a passion for designing to create positive impact.</p>
               <p>I love challenging myself at the gym, anime, reading fantasy and cooking.</p>
             </div>
           </div>

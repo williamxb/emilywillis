@@ -72,7 +72,7 @@ export default function Page() {
 
             <div className="md:w-1/2 mt-8 md:mt-0">
               <h2 className="uppercase !mt-0">Brief</h2>
-            <p>“How can we unlock rarity as a journey into the extroadinary?” Pearlfisher Fresh Pearls 2024.</p>
+            <p>“How can we unlock rarity as a journey into the extraordinary?” Pearlfisher Fresh Pearls 2024.</p>
             <p><b>TOOLS:</b> Photoshop, Illustrator, Figma</p>
             </div>
           </div>
@@ -142,9 +142,9 @@ export default function Page() {
           <div className="grid sm:grid-cols-2 gap-12">
             <div className="prose">
               <h3 className="uppercase">Colour:</h3>
-              <p>The colour palette has rich tones, drawn from the shades of the sunrise, sea, and Cretean art. I wanted to keep it dark yet bold, to attract a younger audience.</p>
+              <p>The colour palette has rich tones, drawn from the shades of the sunrise, sea, and Cretan art. I wanted to keep it dark yet bold, to attract a younger audience.</p>
               <h3 className="uppercase">Illustration:</h3>
-              <p>The hand-switched appearance of the ghost illustrations were inspired by Cretean embroidery.</p>
+              <p>The hand-stitched appearance of the ghost illustrations was inspired by Cretan embroidery.</p>
             </div>
             <Image
               src={palette}
