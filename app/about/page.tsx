@@ -21,7 +21,7 @@ export default function Page() {
               alt="Hey!"
               className='w-40 mb-4 ms-4 md:ms-6'
             ></Image>
-            <h2 className="uppercase text-3xl sm:text-5xl font-extrabold mb-12 ms-4 md:ms-6">I'm Emily, bringing over a decade of design passion to every project.</h2>
+            <h2 className="uppercase text-3xl sm:text-5xl font-extrabold mb-12 ms-4 md:ms-6">I&apos;m Emily, bringing over a decade of design passion to every project.</h2>
             <div className="prose">
               <p>Recently graduated from Loughborough University with a BA in Graphic Communication and Illustration. I excel at distilling complex ideas into compelling visual stories, with a passion for designing to create positive impact.</p>
               <p>I love challenging myself at the gym, anime, reading fantasy and cooking.</p>
@@ -52,7 +52,7 @@ export default function Page() {
             <div className="prose">
               <p>
                 <b>Highly Commended</b> - RSA Student Design Awards<br></br>
-                <i>'In Your Skin'</i> Brief 2023-24
+                <i>&apos;In Your Skin&apos;</i> Brief 2023-24
               </p>
             </div>
           </div>
