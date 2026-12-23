@@ -32,7 +32,9 @@ The site will be accessible at `http://localhost:3000`.
 
 ### Content
 
-All text and images come from Sanity, and published edits appear on the site within about a minute. The site reads published content without any keys.
+All text and images come from Sanity, and published edits appear on the site within a few seconds. The site reads published content without any keys.
+
+When something is published, a Sanity webhook calls `/api/revalidate` and the site drops its cached content. The webhook signs its requests with a secret, which must match `SANITY_REVALIDATE_SECRET` in the site's environment. If the webhook fails, the site still refreshes about once a minute.
 
 The editor lives in `studio/` and is a separate app with its own dependencies:
 

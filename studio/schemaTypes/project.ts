@@ -111,6 +111,14 @@ export const project = defineType({
         defineArrayMember({ type: 'masonryGalleryBlock' }),
       ],
     }),
+    defineField({
+      name: 'showOnHomepage',
+      title: 'Show on homepage',
+      description: 'Turn off to hide the card. The project page stays online at its own address.',
+      type: 'boolean',
+      initialValue: true,
+      group: 'card',
+    }),
     defineField({ name: 'cardSubtitle', title: 'Subtitle', type: 'string', group: 'card' }),
     {
       ...imageField('cardImagePrimary', { title: 'Image' }),
