@@ -1,32 +1,49 @@
-import Video from 'next-video'
-import type { Asset } from 'next-video/dist/assets.js'
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
 import type { VideoData } from '../sanity/types'
 
-export function SanityVideo({ video, className }: { video: VideoData; className?: string }) {
+/** How far below the screen a video starts downloading, so it's usually ready when it scrolls in. */
+const LOAD_MARGIN = '300px'
+
+interface SanityVideoProps {
+  video: VideoData
+  className?: string
+  /** For a video at the top of the page, which shouldn't wait for the page's scripts. */
+  eager?: boolean
+}
+
+export function SanityVideo({ video, className = '', eager = false }: SanityVideoProps) {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [isNear, setIsNear] = useState(eager)
+
+  useEffect(() => {
+    if (isNear || !ref.current) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) setIsNear(true)
+      },
+      { rootMargin: LOAD_MARGIN },
+    )
+    observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [isNear])
+
   if (!video.videoUrl) return null
+  const autoplay = Boolean(video.autoplay)
   return (
-    <Video
-      className={className}
-      src={toAsset(video.videoUrl)}
+    <video
+      ref={ref}
+      // Holds a 16:9 space until the browser knows the video's real shape.
+      className={`block w-full h-auto aspect-[auto_16/9] ${className}`}
+      src={isNear ? video.videoUrl : undefined}
+      preload={autoplay ? 'auto' : 'metadata'}
       // Browsers only allow a video to start by itself when it is muted.
-      autoPlay={Boolean(video.autoplay)}
-      muted={Boolean(video.autoplay)}
+      autoPlay={autoplay}
+      muted={autoplay}
       loop={Boolean(video.loop)}
       controls={Boolean(video.controls)}
       playsInline
     />
   )
-}
-
-/** Given a plain address, next-video looks for processing details the site doesn't have, so say it's ready. */
-function toAsset(url: string): Asset {
-  return {
-    status: 'ready',
-    originalFilePath: url,
-    provider: 'vercel-blob',
-    providerMetadata: { 'vercel-blob': { url } },
-    sources: [{ src: url, type: 'video/mp4' }],
-    createdAt: 0,
-    updatedAt: 0,
-  }
 }

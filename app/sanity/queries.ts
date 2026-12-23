@@ -10,6 +10,9 @@ const IMAGE = `{
   "lqip": asset->metadata.lqip
 }`
 
+// A video uploaded in the editor wins over a pasted link.
+const VIDEO_URL = `"videoUrl": coalesce(videoFile.asset->url, videoUrl)`
+
 export async function getSiteSettings() {
   const settings = await fetchContent<SiteSettings | null>(`
     *[_type == "siteSettings" && _id == "siteSettings"][0]{
@@ -56,11 +59,11 @@ export function getProject(slug: string) {
     `*[_type == "project" && slug.current == $slug][0]{
       title, overview, brief, tags, tools, credits, seoDescription,
       award{ url, image${IMAGE} },
-      heroMedia{ ..., image${IMAGE} },
+      heroMedia{ ..., ${VIDEO_URL}, image${IMAGE} },
       contentBlocks[]{
         ...,
-        _type == "bentoGridBlock" => { items[]{ ..., image${IMAGE} } },
-        _type == "fullWidthMediaBlock" => { image${IMAGE} },
+        _type == "bentoGridBlock" => { items[]{ ..., ${VIDEO_URL}, image${IMAGE} } },
+        _type == "fullWidthMediaBlock" => { ${VIDEO_URL}, image${IMAGE} },
         _type == "carouselBlock" => { images[]${IMAGE} },
         _type == "masonryGalleryBlock" => { leadImage${IMAGE}, images[]${IMAGE} }
       }

@@ -1,12 +1,7 @@
-import { withNextVideo } from 'next-video/process';
- 
-const nextConfig: import('next').NextConfig = {
-    images: {qualities: [50, 75, 100]},
-};
+import type { NextConfig } from 'next'
 
-export default withNextVideo(nextConfig, {
-  provider: 'vercel-blob',
-  providerConfig: {
+const nextConfig: NextConfig = {
+  images: { qualities: [50, 75, 100] },
+}
 
-  },
-});
+export default nextConfig

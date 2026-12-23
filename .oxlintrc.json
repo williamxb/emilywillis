@@ -18,8 +18,7 @@
     "studio/**",
     "out/**",
     "build/**",
-    "next-env.d.ts",
-    "public/_next-video/**"
+    "next-env.d.ts"
   ],
   "rules": {
     "nextjs/google-font-display": "warn",
