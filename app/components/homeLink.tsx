@@ -5,20 +5,20 @@ interface homeLinkProps {
   href: string,
   image1: StaticImageData,
   image2: StaticImageData,
-  priority?: boolean,
+  preload?: boolean,
   title: string,
   subtitle: string,
   tags: string,
 }
 
-export default function HomeLink({ href, image1, image2, priority = false, title, subtitle, tags }: homeLinkProps) {
+export default function HomeLink({ href, image1, image2, preload = false, title, subtitle, tags }: homeLinkProps) {
   return (
     <article>
       <Link className="block group relative" href={href}>
         {/* Cover image */}
         <Image
           className="mb-8 transition-opacity rounded-3xl"
-          priority={priority}
+          preload={preload}
           placeholder="blur"
           sizes="(max-width: 1023px) 100vw, (max-width: 1800px) 80vw, 80vw"
           quality={100}

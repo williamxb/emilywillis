@@ -51,7 +51,7 @@ export default function Page() {
                   src={rsaAward}
                   alt="RSA Student Design Awards 2024 - Shortlisted, achieved Highly Commended"
                   className="rounded group-hover:opacity-70 bg-brand-off-white"
-                  priority
+                  preload
                 />
               </Link>
             </div>
