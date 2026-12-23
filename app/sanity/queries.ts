@@ -15,6 +15,9 @@ const image = (name: string) =>
   `"${name}": select(defined(${name}.asset) => ${name}${IMAGE_FIELDS})`
 const images = `images[defined(asset)]${IMAGE_FIELDS}`
 
+// A video uploaded in the editor wins over a pasted link.
+const VIDEO_URL = `"videoUrl": coalesce(videoFile.asset->url, videoUrl)`
+
 export async function getSiteSettings() {
   const settings = await fetchContent<SiteSettings | null>(`
     *[_type == "siteSettings" && _id == "siteSettings"][0]{
@@ -62,11 +65,11 @@ export function getProject(slug: string) {
     `*[_type == "project" && slug.current == $slug][0]{
       title, overview, brief, tags, tools, credits, seoDescription,
       award{ url, ${image('image')} },
-      heroMedia{ ..., ${image('image')} },
+      heroMedia{ ..., ${VIDEO_URL}, ${image('image')} },
       contentBlocks[]{
         ...,
-        _type == "bentoGridBlock" => { items[]{ ..., ${image('image')} } },
-        _type == "fullWidthMediaBlock" => { ${image('image')} },
+        _type == "bentoGridBlock" => { items[]{ ..., ${VIDEO_URL}, ${image('image')} } },
+        _type == "fullWidthMediaBlock" => { ${VIDEO_URL}, ${image('image')} },
         _type == "carouselBlock" => { ${images} },
         _type == "masonryGalleryBlock" => { ${image('leadImage')}, ${images} }
       }
