@@ -15,6 +15,7 @@
   },
   "ignorePatterns": [
     ".next/**",
+    "studio/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

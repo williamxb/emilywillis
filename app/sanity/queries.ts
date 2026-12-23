@@ -1,0 +1,70 @@
+import { fetchContent, fetchPublished } from './client'
+import type { AboutPage, Project, ProjectCard, SiteSettings } from './types'
+
+const IMAGE = `{
+  _key,
+  alt,
+  "url": asset->url,
+  "width": asset->metadata.dimensions.width,
+  "height": asset->metadata.dimensions.height,
+  "lqip": asset->metadata.lqip
+}`
+
+export async function getSiteSettings() {
+  const settings = await fetchContent<SiteSettings | null>(`
+    *[_type == "siteSettings" && _id == "siteSettings"][0]{
+      siteTitle, tagline, metaDescription, heroHeadline, heroSubheadline, cvFallbackUrl,
+      "cvUrl": cvFile.asset->url,
+      links[]{ _key, label, href, isCvLink, newTab, showInNav, showInFooter }
+    }
+  `)
+  // Every page needs these, so fail the build or keep the last good page rather than show an empty one.
+  if (!settings) throw new Error('The site settings are not published in Sanity.')
+  return settings
+}
+
+export async function getAboutPage() {
+  const about = await fetchContent<AboutPage | null>(`
+    *[_type == "aboutPage" && _id == "aboutPage"][0]{
+      headline, bio, awards, education, experience, skills,
+      greetingGraphic${IMAGE},
+      portrait${IMAGE}
+    }
+  `)
+  if (!about) throw new Error('The About page is not published in Sanity.')
+  return about
+}
+
+export function getProjectCards() {
+  return fetchContent<ProjectCard[]>(`
+    *[_type == "project" && defined(slug.current)] | order(order asc, title asc){
+      title, "slug": slug.current, cardSubtitle, tags, priority,
+      cardImagePrimary${IMAGE},
+      cardImageHover${IMAGE}
+    }
+  `)
+}
+
+export function getProjectSlugs() {
+  return fetchPublished<string[]>(
+    `*[_type == "project" && defined(slug.current)] | order(order asc, title asc).slug.current`,
+  )
+}
+
+export function getProject(slug: string) {
+  return fetchContent<Project | null>(
+    `*[_type == "project" && slug.current == $slug][0]{
+      title, overview, brief, tags, tools, credits, seoDescription,
+      award{ url, image${IMAGE} },
+      heroMedia{ ..., image${IMAGE} },
+      contentBlocks[]{
+        ...,
+        _type == "bentoGridBlock" => { items[]{ ..., image${IMAGE} } },
+        _type == "fullWidthMediaBlock" => { image${IMAGE} },
+        _type == "carouselBlock" => { images[]${IMAGE} },
+        _type == "masonryGalleryBlock" => { leadImage${IMAGE}, images[]${IMAGE} }
+      }
+    }`,
+    { slug },
+  )
+}

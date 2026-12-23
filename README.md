@@ -5,6 +5,7 @@ This is my recently graduated partner's portfolio. She wanted a super simple and
 ## Features
 
 - Next.js App Router + Vercel
+- Content managed in [Sanity](https://www.sanity.io/), with live previews of unpublished edits
 - Optimized for SEO (sitemap, robots, JSON-LD schema)
 - Tailwind CSS ([v4.0]([https://tailwindcss.com/blog/tailwindcss-v4-alpha](https://tailwindcss.com/blog/tailwindcss-v4)))
 - Vercel Speed Insights / Analytics
@@ -28,5 +29,23 @@ pnpm dev
 ```
 
 The site will be accessible at `http://localhost:3000`.
+
+### Content
+
+All text and images come from Sanity, and published edits appear on the site within about a minute. The site reads published content without any keys.
+
+The editor lives in `studio/` and is a separate app with its own dependencies:
+
+```bash
+cd studio
+pnpm install
+pnpm dev
+```
+
+It runs at `http://localhost:3333`. After changing the content types in `studio/schemaTypes`, publish the editor to [emilywillis.sanity.studio](https://emilywillis.sanity.studio) with `pnpm run deploy`.
+
+The Preview tab shows unpublished edits on the real pages. It needs `SANITY_API_READ_TOKEN` in the site's environment, holding a Sanity token with the Viewer role. To preview your local site instead of the live one, start the editor with `SANITY_STUDIO_PREVIEW_URL=http://localhost:3000 pnpm dev`.
+
+### Deployment
 
 This site is deployed to [Vercel](https://vercel.com/) - ([Documentation](https://nextjs.org/docs/app/building-your-application/deploying)).
