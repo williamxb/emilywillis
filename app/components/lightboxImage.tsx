@@ -1,47 +1,64 @@
-"use client";
+'use client'
 
-import * as React from "react";
-import Image, { StaticImageData } from 'next/image';
-import NextJsImage from "./lightbox";
-import Lightbox from "yet-another-react-lightbox";
-import { Zoom } from "yet-another-react-lightbox/plugins";
-import "yet-another-react-lightbox/styles.css";
+import { useState } from 'react'
+import Lightbox from 'yet-another-react-lightbox'
+import { Zoom } from 'yet-another-react-lightbox/plugins'
+import 'yet-another-react-lightbox/styles.css'
+import { SanityImage } from './sanityImage'
+import type { SanityImageData } from '../sanity/types'
 
-interface ImageWithLightboxProps {
-  src: StaticImageData;
-  alt: string;
-  priority?: boolean;
-  className?: string;
+interface LightboxImageProps {
+  image: SanityImageData
+  sizes: string
+  className?: string
+  /** Match the height of the neighbouring images. */
+  fillHeight?: boolean
 }
 
-export default function ImageWithLightbox({ src, alt, priority = false, className = "w-full cursor-pointer" }: ImageWithLightboxProps) {
-  const [open, setOpen] = React.useState(false);
+export function LightboxImage({ image, sizes, className, fillHeight }: LightboxImageProps) {
+  const [open, setOpen] = useState(false)
 
   return (
     <>
-      <Image
-        className={className}
-        priority={priority}
-        placeholder="blur"
-        sizes="(max-width: 1023px) 100vw, (max-width: 1800px) 80vw, 80vw"
-        quality={100}
-        src={src}
-        alt={alt}
+      <button
+        type="button"
+        className={`block w-full cursor-zoom-in ${fillHeight ? 'h-full' : ''}`}
+        aria-label={`Enlarge image: ${image.alt ?? ''}`}
         onClick={() => setOpen(true)}
-      />
+      >
+        <SanityImage image={image} sizes={sizes} className={className} />
+      </button>
 
       <Lightbox
         carousel={{ finite: true }}
         open={open}
         close={() => setOpen(false)}
         plugins={[Zoom]}
-        slides={[{ src: src.src, width: src.width, height: src.height }]}
+        slides={[{ src: image.url, width: image.width, height: image.height }]}
         render={{
-          slide: NextJsImage,
-          buttonPrev: () => undefined,
-          buttonNext: () => undefined,
+          slide: ({ rect }) => {
+            const scale = Math.min(rect.width / image.width, rect.height / image.height)
+            return (
+              <div
+                className="relative"
+                style={{ width: image.width * scale, height: image.height * scale }}
+              >
+                <SanityImage
+                  image={image}
+                  fill
+                  loading="eager"
+                  draggable={false}
+                  sizes="100vw"
+                  quality={90}
+                  className="object-contain"
+                />
+              </div>
+            )
+          },
+          buttonPrev: () => null,
+          buttonNext: () => null,
         }}
       />
     </>
-  );
+  )
 }
