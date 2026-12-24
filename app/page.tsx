@@ -28,7 +28,7 @@ export default async function Page() {
         <p className="sm:text-xl lowercase">{settings.heroSubheadline}</p>
       </section>
 
-      <Container>
+      <Container className="mb-16 md:mb-0">
         <div className="grid sm:grid-cols-2 gap-12">
           {projects.map((project) => (
             <HomeLink key={project.slug} project={project} />

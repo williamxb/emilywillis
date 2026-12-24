@@ -15,7 +15,7 @@ export async function Footer() {
       <div className="flex flex-col md:flex-row gap-8">
         <Link href={'/'}>
           {/* @TODO: brand blue on hover (req: custom css, change to <svg>?) */}
-          <Image alt="Emily Willis" src={logo} className='w-20' />
+          <Image alt="Emily Willis" src={logo} className='w-20 brightness-0 invert md:filter-none' />
         </Link>
 
         <div className='w-full'>
