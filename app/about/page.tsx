@@ -41,7 +41,7 @@ export default async function Page() {
                   preload
                 />
               )}
-              <div className="absolute bottom-12 md:bottom-0 right-12 md:right-0 translate-x-1/3 translate-y-1/3">
+              <div className="absolute bottom-12 md:bottom-0 right-12 md:right-6 xl:right-0 translate-x-1/3 translate-y-1/3">
                 <Link
                   className="bg-brand-blue p-18 rounded-full inline-block relative font-semibold"
                   href={getCvUrl(settings)}
