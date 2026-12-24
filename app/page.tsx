@@ -2,11 +2,18 @@ import type { Metadata } from 'next'
 import { stegaClean } from 'next-sanity'
 import { Container } from './components/container'
 import HomeLink from './components/homeLink'
+import { openGraph } from './openGraph'
 import { getProjectCards, getSiteSettings } from './sanity/queries'
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { metaDescription } = stegaClean(await getSiteSettings())
-  return { description: metaDescription }
+  const [{ siteTitle, metaDescription }, projects] = stegaClean(
+    await Promise.all([getSiteSettings(), getProjectCards()]),
+  )
+  return {
+    description: metaDescription,
+    // Vercel refreshes this page under the path /index, so its address has to be spelled out.
+    openGraph: openGraph(siteTitle, projects[0]?.shareImage, '/'),
+  }
 }
 
 export default async function Page() {
