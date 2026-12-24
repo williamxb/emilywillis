@@ -1,9 +1,7 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { getCvUrl, resolveHref } from '../sanity/cv'
 import { getSiteSettings } from '../sanity/queries'
-
-import logo from '../assets/logo.svg'
+import { Logo } from './logo'
 
 export async function Navbar() {
   const settings = await getSiteSettings()
@@ -12,9 +10,8 @@ export async function Navbar() {
 
   return (
     <header className="p-2 md:p-6 mx-auto flex flex-row gap-8 justify-normal">
-      <Link href={'/'}>
-        {/* @TODO: brand blue on hover (req: custom css, change to <svg>?) */}
-        <Image alt="Emily Willis" src={logo} className='w-20'></Image>
+      <Link href={'/'} className="text-brand-logo transition-colors hover:text-brand-blue">
+        <Logo className="w-20" />
       </Link>
       <nav className="flex flex-row gap-8" aria-label="Main">
         {links.map((link) => (

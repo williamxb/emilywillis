@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { Container } from "./components/container";
-import Image from "next/image";
-import logo from "./assets/logo.svg";
+import { Logo } from "./components/logo";
 
 export default function NotFound() {
   return (
     <Container className="my-32 flex flex-col items-center text-center">
       <Link href="/">
-        <Image src={logo} alt="Emily Willis" className="w-32 mb-12 hover:opacity-80 transition-opacity" />
+        <Logo className="w-32 mb-12 text-brand-logo hover:opacity-80 transition-opacity" />
       </Link>
       <h1 className="text-7xl mb-4 lowercase">Uh oh!</h1>
       <h2 className="text-3xl font-semibold uppercase tracking-widest leading-snug text-balance mb-8">
