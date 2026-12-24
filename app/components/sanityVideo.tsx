@@ -11,9 +11,16 @@ interface SanityVideoProps {
   className?: string
   /** For a video at the top of the page, which shouldn't wait for the page's scripts. */
   eager?: boolean
+  /** Fills a 16:9 frame, trimming equal amounts off the edges of a video in another shape. */
+  widescreen?: boolean
 }
 
-export function SanityVideo({ video, className = '', eager = false }: SanityVideoProps) {
+export function SanityVideo({
+  video,
+  className = '',
+  eager = false,
+  widescreen = false,
+}: SanityVideoProps) {
   const ref = useRef<HTMLVideoElement>(null)
   const [isNear, setIsNear] = useState(eager)
 
@@ -31,11 +38,12 @@ export function SanityVideo({ video, className = '', eager = false }: SanityVide
 
   if (!video.videoUrl) return null
   const autoplay = Boolean(video.autoplay)
+  // Without the crop, holds a 16:9 space until the browser knows the video's real shape.
+  const shape = widescreen ? 'aspect-video object-cover' : 'aspect-[auto_16/9]'
   return (
     <video
       ref={ref}
-      // Holds a 16:9 space until the browser knows the video's real shape.
-      className={`block w-full h-auto aspect-[auto_16/9] ${className}`}
+      className={`block w-full h-auto ${shape} ${className}`}
       src={isNear ? video.videoUrl : undefined}
       preload={autoplay ? 'auto' : 'metadata'}
       // Browsers only allow a video to start by itself when it is muted.

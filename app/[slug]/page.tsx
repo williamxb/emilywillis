@@ -44,6 +44,7 @@ export default async function Page({ params }: ProjectPageProps) {
           <SanityVideo
             video={heroMedia}
             eager
+            widescreen
             className="3xl:rounded-3xl overflow-hidden shadow-xl 3xl:shadow-xl"
           />
         ) : (
