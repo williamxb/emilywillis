@@ -59,7 +59,7 @@ export default async function Page() {
         </div>
       </Container>
 
-      <Container className="my-8">
+      <Container className="mt-8 mb-16 md:mb-8">
         <div className="grid md:grid-cols-2 gap-12">
           <div>
             <SectionHeading>Awards</SectionHeading>
