@@ -4,6 +4,7 @@
   --color-brand-off-white: oklch(0.946 0.0256 63.74);
   --color-brand-blue: oklch(0.6217 0.15 243.26);
   --color-brand-raisin: oklch(0.2933 0.0168 338.38);
+  --color-brand-logo: #272530;
   --color-brand-black: oklch(0.22 0 0);
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --tracking-widest: 0.25em;

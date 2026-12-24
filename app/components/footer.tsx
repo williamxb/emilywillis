@@ -1,9 +1,7 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { getCvUrl, resolveHref } from '../sanity/cv'
 import { getSiteSettings } from '../sanity/queries'
-
-import logo from '../assets/logo.svg'
+import { Logo } from './logo'
 
 export async function Footer() {
   const settings = await getSiteSettings()
@@ -13,9 +11,11 @@ export async function Footer() {
   return (
     <footer className="px-4 py-16 mx-auto bg-brand-raisin text-brand-off-white md:bg-inherit md:text-brand-raisin">
       <div className="flex flex-col md:flex-row gap-8">
-        <Link href={'/'}>
-          {/* @TODO: brand blue on hover (req: custom css, change to <svg>?) */}
-          <Image alt="Emily Willis" src={logo} className='w-20 brightness-0 invert md:filter-none' />
+        <Link
+          href={'/'}
+          className="text-white transition-colors hover:text-brand-blue md:text-brand-logo md:hover:text-brand-blue"
+        >
+          <Logo className="w-20 max-w-full" />
         </Link>
 
         <div className='w-full'>
